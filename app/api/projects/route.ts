@@ -3,7 +3,7 @@ import { projects } from "@/lib/projects";
 
 export function GET() {
   return Response.json(
-    projects.map(({ slug, name, category, tagline, status, url, repo, period, buildTime, maintenance, role, stack }) => ({
+    projects.map(({ slug, name, category, tagline, status, url, repo, period, release, maintenance, role, stack }) => ({
       slug,
       name,
       category,
@@ -12,7 +12,7 @@ export function GET() {
       url: url ?? null,
       repo: repo ?? null,
       period,
-      buildTime,
+      release,
       maintenance: maintenance ?? null,
       role,
       stack,

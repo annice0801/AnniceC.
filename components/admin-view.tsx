@@ -6,7 +6,7 @@
 import { useState, type ReactNode } from "react";
 import { useView } from "@/components/view-context";
 
-type Status = { checkedAt: string; results: { slug: string; name: string; url: string; ok: boolean; status: number; ms: number }[] };
+type Status = { checkedAt: string; results: { slug: string; name: string; url: string; ok: boolean; status: number }[] };
 
 export function AdminView({ children }: { children: ReactNode }) {
   const { admin, setAdmin } = useView();
@@ -75,17 +75,15 @@ export function AdminView({ children }: { children: ReactNode }) {
                       <span className={`size-2 rounded-full ${r.ok ? "bg-[#3fb950]" : "bg-[#f85149]"}`} />
                       {r.name}
                     </p>
-                    <p className="mt-3 font-mono text-2xl">{r.ok ? `${r.ms} ms` : "無法連線"}</p>
-                    <p className="mt-1 font-mono text-xs text-[#8b949e]">
-                      HTTP {r.status || "—"}・{r.url.replace("https://", "")}
-                    </p>
+                    <p className="mt-3 font-mono text-lg">{r.ok ? `HTTP ${r.status} · Online` : `HTTP ${r.status || "—"} · Offline`}</p>
+                    <p className="mt-1 font-mono text-xs text-[#8b949e]">{r.url.replace("https://", "")}</p>
                   </a>
                 ))}
                 {!status && !error && <p className="font-mono text-sm text-[#8b949e]">檢查中…</p>}
               </div>
               {status && (
                 <p className="mt-3 font-mono text-xs text-[#8b949e]">
-                  檢查時間 {new Date(status.checkedAt).toLocaleString("zh-TW", { hour12: false })}・回應時間由本站伺服器量測，包含網路延遲
+                  檢查時間 {new Date(status.checkedAt).toLocaleString("zh-TW", { hour12: false })}
                 </p>
               )}
             </div>

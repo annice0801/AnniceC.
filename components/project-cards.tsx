@@ -10,7 +10,7 @@ import type { Project } from "@/lib/projects";
 // 只傳卡片需要的欄位給瀏覽器，避免整份專案資料進到前端
 export type CardData = Pick<
   Project,
-  "slug" | "name" | "category" | "tagline" | "status" | "url" | "repo" | "accent" | "cover" | "period" | "buildTime" | "lens"
+  "slug" | "name" | "category" | "tagline" | "status" | "url" | "repo" | "accent" | "cover" | "period" | "release" | "lens"
 > & {
   scopeIn: number;
   scopeOut: string;
@@ -26,7 +26,7 @@ export function ProjectCards({ cards }: { cards: CardData[] }) {
       <div className="mt-8 flex flex-wrap items-center gap-4">
         <PerspectiveToggle />
         <p className="text-sm text-ink-soft">
-          {pm ? "使用者洞察、範疇控管、敏捷時程、商業指標" : "API 架構、Tool Use／MCP、狀態管理、例外處理"}
+          {pm ? "使用者洞察、範疇控管、敏捷時程、驗證指標" : "API 架構、Tool Use／MCP、狀態管理、例外處理"}
         </p>
       </div>
 
@@ -59,10 +59,11 @@ export function ProjectCards({ cards }: { cards: CardData[] }) {
                   ● {p.status}
                 </span>
                 <span className="text-ink-soft">
-                  {p.period}・{p.buildTime}
+                  {p.period}
                 </span>
               </div>
               <h3 className="mt-3 font-serif text-2xl font-bold sm:text-3xl">{p.name}</h3>
+              <p className="mt-1 font-mono text-xs text-ink-soft">{p.release}</p>
               <p className="mt-2 leading-7 text-ink-soft">{p.tagline}</p>
 
               {/* key 隨視角改變，讓內容重新播放淡入 */}
@@ -73,22 +74,27 @@ export function ProjectCards({ cards }: { cards: CardData[] }) {
                     <Item label="PRD 範疇控管" accent={p.accent}>
                       做 {p.scopeIn} 項；刻意不做：{p.scopeOut}
                     </Item>
-                    <Item label="敏捷時程（Sprints）" accent={p.accent}>
+                    <Item label="Sprint 里程碑" accent={p.accent}>
                       <ol className="mt-1 space-y-1">
                         {p.sprints.map((s) => (
                           <li key={s.date + s.phase} className="flex gap-2">
                             <span className="font-mono text-xs text-ink-soft">{s.date}</span>
                             <span>{s.phase}</span>
-                            {s.maintenance && <span className="text-xs text-ink-soft">（維護）</span>}
+                            {s.maintenance && <span className="text-xs text-ink-soft">（迭代）</span>}
                           </li>
                         ))}
                       </ol>
                     </Item>
-                    <Item label="商業與轉換指標" accent={p.accent}>
-                      <ul className="mt-1 space-y-1">
-                        {p.lens.roi.map((r) => (
-                          <li key={r}>{r}</li>
-                        ))}
+                    <Item label="商業與驗證指標" accent={p.accent}>
+                      <ul className="mt-1 space-y-1.5">
+                        {p.lens.roi.map((r) => {
+                          const [head, ...rest] = r.split("：");
+                          return (
+                            <li key={r}>
+                              <span className="font-semibold text-ink">{head}</span>　{rest.join("：")}
+                            </li>
+                          );
+                        })}
                       </ul>
                     </Item>
                   </>

@@ -70,8 +70,8 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
 
           <Reveal delay={120}>
             <dl className="mt-10 grid gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
-              <Meta label={`製作期・${p.buildTime}`}>{p.period}</Meta>
-              <Meta label={p.maintenance ? `維護期・${p.maintenance.time}` : "維護期"}>{p.maintenance ? p.maintenance.period : p.status === "開發中" ? "尚未上線" : "無"}</Meta>
+              <Meta label={`v1.0 開發期・${p.release}`}>{p.period}</Meta>
+              <Meta label="上線後迭代">{p.maintenance ? p.maintenance.period : p.status === "開發中" ? "尚未上線" : "無"}</Meta>
               <Meta label="我的角色">{p.role.join("、")}</Meta>
               <Meta label="主要技術">{p.stack.slice(0, 5).join("、")}</Meta>
             </dl>
@@ -169,7 +169,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
             {p.maintenance && (
               <Reveal className="mt-6 rounded-xl border border-dashed p-5" >
                 <p className="text-sm font-semibold">
-                  維護期 <span className="ml-2 font-mono text-xs font-normal text-ink-soft">{p.maintenance.period}・{p.maintenance.time}，不計入製作時間</span>
+                  上線後迭代 <span className="ml-2 font-mono text-xs font-normal text-ink-soft">{p.maintenance.period}</span>
                 </p>
                 <p className="mt-2 leading-7 text-ink-soft">{p.maintenance.summary}</p>
               </Reveal>

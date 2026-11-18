@@ -1,7 +1,7 @@
 // 作品集的專案資料：首頁卡片、案例頁、/api/projects 都從這裡讀取
 // 內容依三個角度整理：專案管理（時程、範疇、風險）、產品（問題、使用者、決策）、工程（架構、實作重點）
-// 製作時間只算到第一版上線；之後新增的功能列在 maintenance（維護期），不算進製作時間
-// projects 依開始製作的日期排序
+// period 為 v1.0 MVP 的開發期間；上線後的迭代列在 maintenance
+// projects 依產品類型排序：B2B 與職場 SaaS 在前，生活類在後
 
 export type Shot = {
   src: string;
@@ -40,9 +40,9 @@ export type Project = {
   startedAt: string;
   // 製作期：從開始到第一版上線
   period: string;
-  // 實際操作時數：依開發對話紀錄計算，相鄰操作間隔超過 10 分鐘不計入
-  buildTime: string;
-  maintenance?: { period: string; time: string; summary: string };
+  // 迭代里程碑，例如「v1.0 MVP 上線 → v1.1 優化」
+  release: string;
+  maintenance?: { period: string; summary: string };
   role: string[];
   stack: string[];
   // 每個專案的代表色，用在案例頁的標籤與重點線條
@@ -101,10 +101,9 @@ const allProjects: Project[] = [
     repo: "https://github.com/annice0801/offermate",
     startedAt: "2026-09-23",
     period: "2026/09/23 – 2026/09/24",
-    buildTime: "約 3 小時",
+    release: "v1.0 MVP 上線 → v1.1 Google 登入與營運後台",
     maintenance: {
       period: "2026/10/23 – 2026/10/28",
-      time: "約 2.5 小時",
       summary: "上線一個月後回頭擴充：改為 Google 登入、加上會員與權限管理後台、用量與成本追蹤，並正式部署到 Vercel。",
     },
     role: ["產品規劃", "UI 設計", "全端開發", "部署維運"],
@@ -123,7 +122,7 @@ const allProjects: Project[] = [
     accent: "#0f8f86",
     cover: "/shots/offermate-home.png",
     stats: [
-      { value: "3 小時", label: "做出第一版（實際操作）" },
+      { value: "3", label: "種後台角色" },
       { value: "8,900", label: "行 TypeScript" },
       { value: "3", label: "階段面試流程" },
       { value: "6", label: "項能力評分" },
@@ -166,7 +165,7 @@ const allProjects: Project[] = [
       situation: "求職者準備面試多半靠通用題庫，題目跟目標公司對不上，也沒有人能給具體分數與改法。",
       task: "用最短的時間做出可用的第一版：依公司出題、逐題評分、結束後給一份能帶走的診斷書，並控制 AI 成本不由平台負擔。",
       action: "出題前先用 web_search 搜尋公司面經，搜尋失敗就改用同產業資料；評分用結構化輸出拆成六項能力；採用使用者自備金鑰（BYOK），金鑰不經過資料庫。",
-      result: "實際操作約 3 小時完成第一版並上線，任何公司名稱都能開始面試。維護期再花約 2.5 小時補上 Google 登入、三種角色的後台與每位會員的 token 成本統計，作為之後訂價的依據。",
+      result: "v1.0 MVP 上線，任何公司名稱都能開始面試。上線一個月後的 v1.1 補上 Google 登入、三種角色的後台與每位會員的 token 成本統計，作為之後訂價的依據。",
     },
     blocks: {
       api: "OpenAI Responses API（web_search 工具）、Google OAuth、自建 /api/interview 與 /api/admin",
@@ -192,7 +191,11 @@ const allProjects: Project[] = [
     ],
     lens: {
       insight: "求職者缺的不是題庫，而是「這家公司會怎麼問、我哪裡要改」。",
-      roi: ["使用者自備金鑰，平台 AI 成本為 0", "後台追蹤每場 token 成本與「開始 → 完成 → 下載」漏斗，作為訂價依據"],
+      roi: [
+        "痛點：通用題庫對不上目標公司，也沒有人給出具體分數與改法",
+        "驗證指標：「開始 → 完成 → 下載診斷書」漏斗與 AI 錯誤率，每場成本作為訂價依據",
+        "實測調整：小公司搜不到面經時改用同產業資料出題、流程不中斷；等待畫面改為逐步顯示進度",
+      ],
       api: "OpenAI Responses API，金鑰由 X-OpenAI-Key 標頭帶入、用完即丟；輸出用 json_schema strict 模式",
       tools: "OpenAI 內建 web_search 工具：模型自行決定搜尋關鍵字找面經（未使用 MCP）",
       state: "setup → interview → report 三階段；對話保存在前端，每次請求帶上完整紀錄，伺服器不記住面試狀態",
@@ -307,10 +310,9 @@ const allProjects: Project[] = [
     repo: "https://github.com/annice0801/taste-trace",
     startedAt: "2026-10-08",
     period: "2026/10/08 – 2026/10/13",
-    buildTime: "約 7.5 小時",
+    release: "v1.0 三語系 MVP 上線 → v1.1 內容授權、分權後台與 MCP",
     maintenance: {
       period: "2026/10/14 – 2026/10/20",
-      time: "約 3.5 小時",
       summary: "上線後擴充內容與營運工具：食材照片自動補圖與授權標示、後台上傳照片、管理員分權限、肉品部位圖解，以及正式環境的設定容錯與穩定性修正。",
     },
     role: ["產品規劃", "內容架構", "UI 設計", "全端開發", "後台營運設計"],
@@ -329,7 +331,7 @@ const allProjects: Project[] = [
     accent: "#a0522d",
     cover: "/shots/taste-home.png",
     stats: [
-      { value: "7.5 小時", label: "做出第一版（實際操作）" },
+      { value: "5", label: "個 MCP 唯讀工具" },
       { value: "15,500", label: "行 TypeScript" },
       { value: "3", label: "種語言" },
       { value: "8", label: "個後台模組" },
@@ -378,7 +380,7 @@ const allProjects: Project[] = [
       situation: "使用者卡在「不知道今天想吃什麼」，而且食譜的食材在台灣買不到、份量也要自己換算。",
       task: "做一個從心情或天氣出發的推薦工具，附在地替代食材、份量換算與合併採買清單，並支援三種語言；同時要控制 AI 成本與照片版權。",
       action: "推薦用 Structured Outputs 搭配 Zod 驗證；做法第一次產生後存進資料庫全站共用；照片只用有授權的來源並標示作者；後台提供 Prompt 版本、錯誤日誌、照片與權限管理。",
-      result: "實際操作約 7.5 小時完成三語系第一版並上線。維護期約 3.5 小時，補齊 127 種食材照片的授權標示、肉品部位圖解與管理員分權限，後台 8 個模組讓內容與營運不必改程式。",
+      result: "v1.0 三語系 MVP 上線。v1.1 補齊 127 種食材照片的授權標示、肉品部位圖解與管理員分權限，後台 8 個模組讓內容與營運不必改程式。",
     },
     blocks: {
       api: "OpenAI Structured Outputs、Open-Meteo 天氣、Wikimedia Commons、Unsplash、Google 登入（Better Auth）；對外提供 MCP 端點 /api/mcp",
@@ -404,7 +406,11 @@ const allProjects: Project[] = [
     ],
     lens: {
       insight: "使用者卡在「今天想吃什麼」，而且食材在台灣買不到、份量要自己換算。",
-      roi: ["做法第一次產生後存進資料庫全站共用，同一道菜只付一次 AI 費用", "後台統計推薦點擊率與收藏比，作為首頁策展依據"],
+      roi: [
+        "痛點：不知道今天想吃什麼，食材在台灣買不到、份量還要自己換算",
+        "驗證指標：推薦點擊率、各標籤點擊率與新增收藏，作為首頁策展依據",
+        "實測調整：食材照片常配錯，改用同種食材的條目圖並附授權；部位圖在手機上難點，重畫並放大點擊範圍",
+      ],
       api: "OpenAI 搭配 Zod 結構化輸出；有使用者金鑰就用使用者的，沒有才用平台金鑰",
       tools: "提供 MCP 伺服器（/api/mcp）：搜尋食譜、份量換算、合併採買清單、蔬果挑選標準等 5 個唯讀工具，不呼叫 AI、不開放使用者資料；生成端用 Structured Outputs 約束格式",
       state: "做法與照片採「先查資料庫，沒有才產生」；照片記錄檢查時間，不重複搜尋",
@@ -529,7 +535,7 @@ const allProjects: Project[] = [
     status: "開發中",
     startedAt: "2026-10-15",
     period: "2026/10/15 – 開發中",
-    buildTime: "累計約 7 小時",
+    release: "v0.9 任務流程跑通 → v1.0 外部串接後開放試用",
     role: ["產品構想", "組織與流程設計", "全端開發"],
     stack: [
       "Next.js 16 App Router",
@@ -545,7 +551,7 @@ const allProjects: Project[] = [
     accent: "#3a5a8c",
     cover: "",
     stats: [
-      { value: "7 小時", label: "累計實際操作" },
+      { value: "5", label: "段任務狀態流程" },
       { value: "15,600", label: "行 TypeScript" },
       { value: "4", label: "種辦公室主題" },
     ],
@@ -555,7 +561,7 @@ const allProjects: Project[] = [
       situation: "AI 工具多半是一問一答，使用者要自己拆工作、追進度；同時處理副業、投資與家務時更容易漏掉。",
       task: "驗證「把組織結構套在 AI 上」是否可行：使用者只交代目標，由 AI 組織拆解、執行、審閱並回報。",
       action: "設計四層組織與任務狀態機，每一步存檔可接續；主管用 Sonnet、員工用 Haiku 分層控制成本；部門依會員問卷由 AI 產生。",
-      result: "累計實際操作約 7 小時，任務從交代到報告的完整流程已經跑通，會議室與會員問卷完成；開發中遇到的 API 費用問題補上了鎖定與清楚的錯誤提示。下一步串接 LINE 與 Google Calendar 後開放試用。",
+      result: "任務從交代到報告的完整流程已經跑通，會議室與會員問卷完成；開發中遇到的 API 費用問題補上了鎖定與清楚的錯誤提示。下一步串接 LINE 與 Google Calendar 後開放試用。",
     },
     blocks: {
       api: "Anthropic Claude API（Sonnet／Haiku）、Google 登入（Better Auth）",
@@ -580,7 +586,11 @@ const allProjects: Project[] = [
     ],
     lens: {
       insight: "AI 工具多半一問一答，使用者要自己拆工作、追進度。",
-      roi: ["主管用 Sonnet、員工用較便宜的 Haiku，每次呼叫記錄 token", "尚未上線，還沒有轉換數據"],
+      roi: [
+        "痛點：AI 工具多半一問一答，使用者要自己拆工作、追進度",
+        "驗證指標：員工成果一次通過審閱的比例、每個總目標的 token 用量",
+        "實測調整：測試資料觸發真實 AI 費用，補上任務鎖定與清楚的錯誤提示後才進入下一階段",
+      ],
       api: "Claude Messages API；會議中多位主管平行呼叫，等待時間接近一次呼叫",
       tools: "Claude 伺服器端 web_search 工具，限制每次最多搜尋次數（未使用 MCP）",
       state: "任務 pending → planning → in_progress → reviewing → completed；工作 submitted 被退回時進入 revision 重做",
@@ -684,10 +694,9 @@ const allProjects: Project[] = [
     repo: "https://github.com/annice0801/parenting_lab",
     startedAt: "2026-09-17",
     period: "2026/09/17 – 2026/09/24",
-    buildTime: "約 6.5 小時",
+    release: "v1.0 品牌官網上線 → v1.1 家長幫手",
     maintenance: {
       period: "2026/11/09 – 2026/11/09",
-      time: "約 0.5 小時",
       summary: "上線後新增家長幫手區：依 3–4、4–5、5–6 歲推薦節奏慢、內容正向的卡通與電影並附推薦集數，加上睡前聊天題目與抽卡；專案移出 iCloud 同步資料夾。",
     },
     role: ["品牌與內容規劃", "UI 設計", "前端開發"],
@@ -695,7 +704,7 @@ const allProjects: Project[] = [
     accent: "#b5764f",
     cover: "/shots/lab-home.png",
     stats: [
-      { value: "6.5 小時", label: "完成上線（實際操作）" },
+      { value: "3–6", label: "歲適用年齡" },
       { value: "2", label: "個互動作品" },
       { value: "7", label: "個遊戲關卡" },
       { value: "4", label: "篇發展文章" },
@@ -738,7 +747,7 @@ const allProjects: Project[] = [
       situation: "家長要在大量育兒資訊與教具中挑選，缺的是有人幫忙篩選；手上已有兩個獨立的小作品，但沒有一個能對外展示的品牌入口。",
       task: "做出品牌官網，整理發展文章，並把 coding 遊戲與 3D 教具整合進同一個網站。",
       action: "先用單檔 HTML 驗證兩個互動作品能玩，再搬進 Next.js；首頁拆成五個區塊元件；3D 教具用 iframe 隔離；視差在手機與減少動態設定下關閉。",
-      result: "實際操作約 6.5 小時完成並部署上線，4 篇發展文章、2 個互動作品、7 個遊戲關卡，不需要下載就能在手機與電腦上使用。",
+      result: "v1.0 部署上線，4 篇發展文章、2 個互動作品、7 個遊戲關卡，不需要下載就能在手機與電腦上使用。",
     },
     blocks: {
       api: "無後端 API，純前端網站",
@@ -762,7 +771,11 @@ const allProjects: Project[] = [
     ],
     lens: {
       insight: "家長缺的是有人幫忙篩選育兒資訊與教具，而不是更多資訊。",
-      roi: ["純靜態網站，沒有後端與資料庫費用", "2 個獨立作品整合進同一個品牌入口"],
+      roi: [
+        "痛點：育兒資訊與教具太多，家長缺的是有人幫忙篩選",
+        "驗證指標：coding 遊戲破關率（第 1 關到第 7 關）與訂閱數",
+        "實測調整：手機上視差效果掉格，改為手機與減少動態設定下靜止；v1.1 加入依年齡篩選的影片與睡前話題",
+      ],
       api: "沒有後端 API；靜態頁面部署在 Vercel",
       tools: "不使用 AI 工具呼叫；3D 教具用 Three.js，放在 iframe 內獨立載入",
       state: "coding 遊戲用 React state 管理關卡與指令佇列；進度存在 localStorage",
@@ -840,10 +853,9 @@ const allProjects: Project[] = [
     repo: "https://github.com/annice0801/blueprintflow",
     startedAt: "2026-10-22",
     period: "2026/10/22 – 2026/10/30",
-    buildTime: "約 6 小時",
+    release: "v1.0 社區管理平台上線 → v1.1 作品集化與資安強化",
     maintenance: {
       period: "2026/11/10 – 2026/11/10",
-      time: "約 1 小時",
       summary: "作品集化：移除建案名稱與地址並重寫 git 歷史、正式環境上線登入防護、未核准帳號改為假名示範模式、API 改用伺服器驗證的社區代號取資料，並修正手機版頁首、換上新的品牌圖示。",
     },
     role: ["需求訪談與流程設計", "資訊架構", "3D 與 UI 設計", "全端開發", "資安與部署"],
@@ -862,7 +874,7 @@ const allProjects: Project[] = [
     accent: "#1a8fb3",
     cover: "/shots/bf-3d.png",
     stats: [
-      { value: "6 小時", label: "做出第一版（實際操作）" },
+      { value: "24", label: "支 API 套用資料範圍檢查" },
       { value: "22,500", label: "行 TypeScript" },
       { value: "18 × 5", label: "權限模組 × 身分" },
       { value: "11", label: "項年度檢測預設" },
@@ -917,7 +929,7 @@ const allProjects: Project[] = [
       situation: "社區管委會與物業每天處理報修、會議決議、廠商與住戶預約，資料散在紙本、LINE 群組與 Excel；問題發生在哪一層、誰在追、何時要完成，往往要翻好幾個地方才知道。",
       task: "做一個以建築本身為索引的管理系統：每件事都對應到樓層與位置，會議決議能直接變成可追蹤的待辦，並依身分控制誰能看到住戶個資。",
       action: "用 React Three Fiber 畫出雙棟線框模型，樓層平面依建案簡介量測描繪；會議紀錄以規則解析（掃描檔先 OCR）抽出地點、待辦與追蹤者，確認後才存檔；情境範本讓「颱風」「第三方檢測」一次帶出各職責的待辦；權限依社區 × 身分 × 18 個模組設定，名冊與管理費只開放給授權身分。",
-      result: "實際操作約 6 小時完成第一版並部署。維護期約 1 小時完成作品集化：移除建案名稱與地址、重寫公開 repo 的歷史、上線登入防護，並讓未核准的帳號只看到假名示範資料。",
+      result: "v1.0 上線並部署。v1.1 完成作品集化：移除建案名稱與地址、重寫公開 repo 的歷史、上線登入防護，並讓未核准的帳號只看到假名示範資料。",
     },
     blocks: {
       api: "Google Identity Services 登入、Vercel Blob（照片與原始檔）、政府行政機關辦公日曆（國定假日開放資料）、ICS 行事曆訂閱、自建 /api 約 30 組路由",
@@ -944,7 +956,11 @@ const allProjects: Project[] = [
     ],
     lens: {
       insight: "讓物業與管委會更快掌握全局：問題在哪一層、誰在追、何時要完成，打開 3D 模型就看得到；第三方檢驗機構也能直接在平面圖上定位缺失、對照檢測項目，排查更快更有效。",
-      roi: ["會議決議解析後直接轉成待辦，不必再手動謄寫一次", "颱風、檢測等情境一次帶出各職責的待辦，減少遺漏"],
+      roi: [
+        "痛點：地點與責任散在紙本、LINE 群組與 Excel，決議常到下次開會才發現沒人追",
+        "驗證指標：逾期待辦數、各區域使用次數與活躍帳號；下一步追蹤待辦準時完成率",
+        "實測調整：以未核准帳號驗收時發現可讀到真實資料，改為假名示範模式並由伺服器決定資料範圍",
+      ],
       api: "自建 REST 路由約 30 組；所有請求先經 proxy 驗證登入、身分權限與資料範圍",
       tools: "未使用 AI 與 MCP：會議解析採規則式（民國日期、議題、決議、「請○○」），掃描檔用 Tesseract OCR",
       state: "待辦：未開始 → 進行中 → 待確認 → 已完成（可暫緩）；情境事件以前置步驟串起多個待辦",
@@ -1040,7 +1056,7 @@ const allProjects: Project[] = [
     repo: "https://github.com/annice0801/jargonbridge",
     startedAt: "2026-11-02",
     period: "2026/11/02 – 2026/11/10",
-    buildTime: "約 4.5 小時",
+    release: "v0.x 學習教練 → v1.0 溝通對齊 Copilot 上線",
     role: ["產品定位", "學習流程設計", "UI／視覺設計", "全端開發", "AI 應用設計"],
     stack: [
       "Next.js 16 App Router",
@@ -1056,7 +1072,7 @@ const allProjects: Project[] = [
     accent: "#a8863f",
     cover: "/shots/jb-home.png",
     stats: [
-      { value: "4.5 小時", label: "做出第一版（實際操作）" },
+      { value: "4", label: "個核心模組" },
       { value: "8,600", label: "行 TypeScript" },
       { value: "34", label: "個單元測試" },
       { value: "6", label: "種學習方法" },
@@ -1094,7 +1110,7 @@ const allProjects: Project[] = [
       situation: "跨領域的人常常把事情做完了，卻講不出對方在意的影響；聽到主管或工程師的行話也不一定真的懂。現有工具不是翻譯就是題庫，缺少從自己的資料出發、練到真的會說的過程。",
       task: "做一個從使用者自己的資料出發的溝通教練：先依對象編譯說法，再用問答確認真的理解，最後用間隔複習變成習慣；同時控制 AI 成本與資料隱私。",
       action: "用 Zod schema 約束 Claude 的結構化輸出；「是否理解」由伺服器依規則判斷（兩種方法各通過一次），不交給模型；行話油膩偵測在瀏覽器即時比對、不呼叫 AI；擁有者用站內金鑰，其他人自備金鑰；伺服器代抓網址時擋下內網與雲端 metadata 位址。",
-      result: "實際操作約 4.5 小時完成並部署，34 個單元測試涵蓋間隔複習、進度判定與網址防護等核心邏輯；免登入體驗讓訪客不必註冊、不花 AI 額度就能看到產品價值。",
+      result: "v1.0 完成並部署，34 個單元測試涵蓋間隔複習、進度判定與網址防護等核心邏輯；免登入體驗讓訪客不必註冊、不花 AI 額度就能看到產品價值。",
     },
     blocks: {
       api: "Claude Messages API（結構化輸出、串流）、Google OAuth 2.0（Authorization Code + PKCE）、自建 /api（編譯、規格、口袋卡、學習路徑、知識卡）",
@@ -1120,7 +1136,11 @@ const allProjects: Project[] = [
     ],
     lens: {
       insight: "工程、產品、業務與管理者各有自己的語言；讓不同職責對齊同一套說法，溝通更快、決策更準，不再因為各說各話而反覆來回。",
-      roi: ["其他使用者自備金鑰，平台不負擔他們的 AI 費用", "免登入體驗不呼叫 AI，訪客體驗產品的成本為 0"],
+      roi: [
+        "痛點：同一件事對工程、業務、主管要講不同版本，各說各話反覆來回",
+        "驗證指標：每日打卡數與概念掌握數；下一步追蹤免登入體驗到登入的轉換率",
+        "實測調整：第一版只鎖定面試準備，其他職務看了覺得與自己無關；重新定位為溝通對齊工具，新增語意編譯器與 PRD 規格",
+      ],
       api: "Claude Messages API 搭配 Zod 結構化輸出；長回應用串流接收；啟用伺服器端 fallbacks",
       tools: "未使用 Tool Use 或 MCP：抓取網址、解析檔案由伺服器處理後再交給模型",
       state: "學習路徑：概念逐一解鎖，每個概念需兩種方法各通過一次；口袋卡依 SRS 排程，遺忘時十分鐘後重來",
@@ -1205,7 +1225,8 @@ const allProjects: Project[] = [
   },
 ];
 
-export const projects = [...allProjects].sort((a, b) => a.startedAt.localeCompare(b.startedAt));
+const order = ["blueprintflow", "offermate", "jargonbridge", "collab-office", "taste-trace", "parenting-lab"];
+export const projects = [...allProjects].sort((a, b) => order.indexOf(a.slug) - order.indexOf(b.slug));
 
 export function getProject(slug: string) {
   return projects.find((p) => p.slug === slug);
