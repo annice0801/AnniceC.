@@ -5,8 +5,9 @@ import { jargonbridgePrd } from "./jargonbridge";
 import { offermatePrd } from "./offermate";
 import { parentingLabPrd } from "./parenting-lab";
 import { tasteTracePrd } from "./taste-trace";
+import { yieldtruthPrd } from "./yieldtruth";
 
-const prds = [parentingLabPrd, offermatePrd, tasteTracePrd, collabOfficePrd, blueprintflowPrd, jargonbridgePrd];
+const prds = [parentingLabPrd, offermatePrd, tasteTracePrd, collabOfficePrd, blueprintflowPrd, jargonbridgePrd, yieldtruthPrd];
 
 export function getPrd(slug: string) {
   return prds.find((p) => p.slug === slug);

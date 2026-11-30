@@ -14,8 +14,8 @@ const techFluency = ["REST API", "JSON Schema", "RBAC 權限控管", "MongoDB", 
 
 // 交付實績：只放可以在本站查證的數字
 const facts = [
-  { value: "6", label: "個可驗證產品原型", note: "Interactive MVP／POC，皆附案例頁" },
-  { value: "6", label: "份完整 PRD", note: "修訂表、流程、wireframe、指標" },
+  { value: String(projects.length), label: "個可驗證產品原型", note: "Interactive MVP／POC，皆附案例頁" },
+  { value: String(projects.length), label: "份完整 PRD", note: "修訂表、流程、wireframe、指標" },
   { value: "v1.0 → v1.1", label: "上線後持續迭代", note: "依實測發現的問題排入下一版" },
   { value: "3 種", label: "後台角色分權", note: "擁有者・管理員・唯讀客服" },
 ];
@@ -36,7 +36,7 @@ const modules = [
     color: "#a8863f",
     pain: "需求靠口頭傳遞，業務、設計與工程各自解讀。",
     how: "將模糊業務需求拆解為完整 PRD：修訂追蹤、背景、功能清單、流程圖、wireframe 與非功能需求，並明確寫下「這一版不做什麼」；必要時直接製作可互動 POC 對齊共識。",
-    proof: "本站 6 個專案皆附可線上閱讀、可列印的 PRD，從案例頁直接開啟；切換工程師視角，可看到每個產品的狀態流轉與例外處理。",
+    proof: "本站每個專案皆附可線上閱讀、可列印的 PRD，從案例頁直接開啟；切換工程師視角，可看到每個產品的狀態流轉與例外處理。",
   },
   {
     no: "03",
@@ -295,15 +295,15 @@ export default function Home() {
   );
 }
 
-// 甘特圖：2026/09/15 到 11/15，實心為製作期、斜線為維護期（深色後台樣式）
+// 甘特圖：2026/09/15 到 11/30，實心為製作期、斜線為維護期（深色後台樣式）
 function Gantt() {
   const start = new Date("2026-09-15").getTime();
-  const total = 61;
+  const total = 76;
   const pos = (d: string) => ((new Date(d).getTime() - start) / 86400000 / total) * 100;
   // 期間文字「2026/09/23 – 2026/09/24」轉成起訖日期；「開發中」畫到圖表最右邊
   const range = (period: string): [string, string] => {
     const [a, b] = period.split("–").map((x) => x.trim().replaceAll("/", "-"));
-    const end = /^\d/.test(b) ? new Date(new Date(b).getTime() + 86400000).toISOString().slice(0, 10) : "2026-11-15";
+    const end = /^\d/.test(b) ? new Date(new Date(b).getTime() + 86400000).toISOString().slice(0, 10) : "2026-11-30";
     return [a, end];
   };
   const months = [
@@ -312,6 +312,7 @@ function Gantt() {
     { label: "10/15", at: "2026-10-15" },
     { label: "11/01", at: "2026-11-01" },
     { label: "11/15", at: "2026-11-15" },
+    { label: "11/30", at: "2026-11-30" },
   ];
   return (
     <div className="min-w-[560px] rounded-lg border border-[#2b2f36] bg-[#1b1f26] p-5">
