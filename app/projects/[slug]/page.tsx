@@ -56,7 +56,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
           </span>
         </Parallax>
         <div className="relative mx-auto max-w-6xl px-4 pb-14 pt-10 sm:px-6 md:pb-20 md:pt-16">
-          <Link href="/#work" className="text-sm text-ink-soft hover:text-ink">← 所有作品</Link>
+          <Link href="/projects" className="text-sm text-ink-soft hover:text-ink">← 所有作品</Link>
           <Reveal>
             <div className="mt-8 flex flex-wrap items-center gap-2 text-xs">
               <span className="rounded-full px-2.5 py-1 font-medium text-white" style={{ background: p.accent }}>{p.category}</span>

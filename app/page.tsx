@@ -1,11 +1,8 @@
-import Image from "next/image";
 import Link from "next/link";
-import { AdminView } from "@/components/admin-view";
-import { ProjectCards, type CardData } from "@/components/project-cards";
 import { Reveal } from "@/components/reveal";
-import { projects } from "@/lib/projects";
+import { domains, projects } from "@/lib/projects";
 
-const identities = ["產品經理 Product Manager", "AI 應用與數位專案交付", "FinTech × B2B／B2C SaaS", "經濟學・財務背景"];
+const identities = ["產品經理／專案交付", "具前端原型開發能力", "FinTech × B2B／B2C SaaS", "經濟學・財務背景"];
 
 // 核心職能：PM 的工作方法；技術標籤放在「工作方法」區塊最後，作為能和工程團隊對話的底氣
 const competencies = ["PRD 撰寫", "User Story・驗收標準", "UAT 規劃與執行", "Agile／Scrum", "範疇與風險管理", "利害關係人溝通", "KPI 與數據指標", "成本與訂價模型", "權限與資安合規"];
@@ -36,7 +33,7 @@ const modules = [
     color: "#a8863f",
     pain: "需求靠口頭傳遞，業務、設計與工程各自解讀。",
     how: "將模糊業務需求拆解為完整 PRD：修訂追蹤、背景、功能清單、流程圖、wireframe 與非功能需求，並明確寫下「這一版不做什麼」；必要時直接製作可互動 POC 對齊共識。",
-    proof: "本站每個專案皆附可線上閱讀、可列印的 PRD，從案例頁直接開啟；切換工程師視角，可看到每個產品的狀態流轉與例外處理。",
+    proof: "本站每個專案皆附可線上閱讀、可列印的 PRD，從案例頁直接開啟；案例頁另附架構圖、上線時程與問題排除紀錄。",
   },
   {
     no: "03",
@@ -56,39 +53,8 @@ const modules = [
   },
 ];
 
-const securityRules = [
-  { title: "金鑰不落地", body: "使用者自備的金鑰只存在瀏覽器，由標頭帶入、伺服器用完即丟" },
-  { title: "API 嚴格驗證", body: "未登入回 401、權限不足回 403，頁面與 API 共用同一份權限表" },
-  { title: "登入憑證保護", body: "HTTP-only、SameSite=Lax cookie，憑證內只放使用者 ID" },
-  { title: "最小化個資", body: "錯誤日誌寫入前自動遮蔽金鑰與 token" },
-  { title: "分權與稽核", body: "擁有者、管理員、唯讀客服分開授權，每次修改留下紀錄" },
-  { title: "測試與正式分離", body: "測試使用獨立資料庫；本站後台截圖全部使用假資料" },
-];
 
 export default function Home() {
-  const cards: CardData[] = projects.map((p) => ({
-    slug: p.slug,
-    name: p.name,
-    category: p.category,
-    tagline: p.tagline,
-    status: p.status,
-    url: p.url,
-    repo: p.repo,
-    accent: p.accent,
-    cover: p.cover,
-    period: p.period,
-    release: p.release,
-    lens: p.lens,
-    scopeIn: p.pm.scopeIn.length,
-    scopeOut: p.pm.scopeOut[0].split("：")[0],
-    // Sprint 里程碑：v1.0 開發的最後三個節點，加上最新一次上線後迭代
-    sprints: [...p.pm.timeline.filter((m) => m.kind !== "maintenance").slice(-3), ...p.pm.timeline.filter((m) => m.kind === "maintenance").slice(-1)].map((m) => ({
-      date: m.date,
-      phase: m.phase,
-      maintenance: m.kind === "maintenance",
-    })),
-  }));
-
   return (
     <>
       {/* ───────── 主畫面：一句話說清楚我是誰 ───────── */}
@@ -96,6 +62,10 @@ export default function Home() {
         <div className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6">
           <Reveal>
             <p className="font-mono text-xs tracking-[0.25em] text-ink-soft">ANNICE · PRODUCT &amp; PROJECT MANAGER</p>
+            <p className="mt-3 text-base font-semibold sm:text-lg">
+              產品經理／專案交付
+              <span className="whitespace-nowrap font-normal text-ink-soft">（具前端原型開發能力）</span>
+            </p>
           </Reveal>
           <Reveal delay={80}>
             <h1 className="mt-6 max-w-4xl font-serif text-[2.1rem] leading-[1.3] font-bold tracking-tight sm:text-5xl lg:text-6xl">
@@ -136,8 +106,8 @@ export default function Home() {
           </Reveal>
           <Reveal delay={360}>
             <div className="mt-10 flex flex-wrap gap-3">
-              <Link href="#work" className="rounded-full bg-ink px-7 py-3.5 text-sm font-medium text-paper hover:bg-ink/85">
-                查看產品案例 ↓
+              <Link href="/projects" className="rounded-full bg-ink px-7 py-3.5 text-sm font-medium text-paper hover:bg-ink/85">
+                查看產品案例 →
               </Link>
               <Link href="#about" className="rounded-full border border-ink/25 px-7 py-3.5 text-sm font-medium hover:border-ink">
                 我的工作方法
@@ -217,138 +187,34 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ───────── 作品：雙視角切換 ───────── */}
+      {/* ───────── 作品入口：完整案例在 /projects ───────── */}
       <section id="work" className="border-t border-line bg-paper-2/50">
-        <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 md:py-28">
-          <Reveal>
-            <p className="font-mono text-xs tracking-[0.25em] text-ink-soft">SELECTED WORK</p>
-            <h2 className="mt-4 font-serif text-3xl font-bold sm:text-4xl">產品案例</h2>
-            <p className="mt-3 text-ink-soft">B2B 與職場 SaaS 在前，生活類產品在後。每個案例都附 PRD；切換 PM／工程視角，看同一個產品的兩種讀法。</p>
+        <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 md:py-20">
+          <Reveal className="flex flex-wrap items-end justify-between gap-6">
+            <div className="max-w-2xl">
+              <p className="font-mono text-xs tracking-[0.25em] text-ink-soft">SELECTED WORK</p>
+              <h2 className="mt-4 font-serif text-3xl font-bold sm:text-4xl">{projects.length} 個產品案例</h2>
+              <p className="mt-3 leading-7 text-ink-soft">每個案例精簡成三段：商業痛點 ➔ 我的關鍵取捨 ➔ 實作結果與防呆，並附完整 PRD。</p>
+            </div>
+            <Link href="/projects" className="rounded-full bg-ink px-7 py-3.5 text-sm font-medium text-paper hover:bg-ink/85">
+              看全部案例 →
+            </Link>
           </Reveal>
-          <ProjectCards cards={cards} />
-        </div>
-      </section>
-
-      {/* ───────── 後台監控模式 ───────── */}
-      <AdminView>
-        <div>
-          <h3 className="font-mono text-sm tracking-wider text-[#8b949e] uppercase">Delivery・交付時程</h3>
-          <div className="mt-4 overflow-x-auto">
-            <Gantt />
-          </div>
-        </div>
-
-        <div className="grid gap-10 lg:grid-cols-2">
-          <div>
-            <h3 className="font-mono text-sm tracking-wider text-[#8b949e] uppercase">Iterations・Sprint 里程碑</h3>
-            <table className="mt-4 w-full text-sm">
-              <thead className="text-left font-mono text-xs text-[#8b949e]">
-                <tr className="border-b border-[#2b2f36]">
-                  <th className="py-2 pr-3 font-normal">專案</th>
-                  <th className="py-2 font-normal">版本里程碑</th>
-                </tr>
-              </thead>
-              <tbody>
-                {projects.map((p) => (
-                  <tr key={p.slug} className="border-b border-[#2b2f36] align-top">
-                    <td className="py-2.5 pr-3 font-medium whitespace-nowrap">{p.name}</td>
-                    <td className="py-2.5 text-[#c9d1d9]">{p.release}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          <div>
-            <h3 className="font-mono text-sm tracking-wider text-[#8b949e] uppercase">Security・資安檢查</h3>
-            <ul className="mt-4 space-y-2">
-              {securityRules.map((r) => (
-                <li key={r.title} className="flex gap-3 text-sm">
-                  <span className="mt-0.5 text-[#3fb950]">✓</span>
-                  <span>
-                    <span className="font-semibold">{r.title}</span>
-                    <span className="text-[#8b949e]">　{r.body}</span>
-                  </span>
+          <Reveal delay={100}>
+            <ul className="mt-8 flex flex-wrap gap-2">
+              {domains.map((d) => (
+                <li key={d.id}>
+                  <Link href={`/projects?d=${d.id}`} className="block rounded-full border border-ink/20 bg-white/60 px-4 py-2 text-sm font-medium hover:border-ink">
+                    {d.label}
+                    <span className="ml-1.5 font-mono text-xs text-ink-soft">{projects.filter((p) => p.domains.includes(d.id)).length}</span>
+                  </Link>
                 </li>
               ))}
             </ul>
-          </div>
+          </Reveal>
         </div>
+      </section>
 
-        <div>
-          <h3 className="font-mono text-sm tracking-wider text-[#8b949e] uppercase">Consoles・專案管理後台（假資料拍攝）</h3>
-          <div className="mt-4 grid gap-4 sm:grid-cols-2">
-            {projects
-              .filter((p) => p.adminShots.length > 0)
-              .map((p) => (
-                <Link key={p.slug} href={`/projects/${p.slug}#admin`} className="group overflow-hidden rounded-lg border border-[#2b2f36] bg-[#1b1f26] hover:border-[#3b424d]">
-                  <Image src={p.adminShots[0].src} alt={`${p.name} 後台`} width={1440} height={900} sizes="(min-width: 640px) 50vw, 100vw" className="block h-auto w-full opacity-90 transition group-hover:opacity-100" />
-                  <p className="flex items-center justify-between px-4 py-3 text-sm">
-                    <span className="font-semibold">{p.name}</span>
-                    <span className="font-mono text-xs text-[#58a6ff]">{p.adminShots.length} 個畫面 →</span>
-                  </p>
-                </Link>
-              ))}
-          </div>
-        </div>
-      </AdminView>
     </>
-  );
-}
-
-// 甘特圖：2026/09/15 到 11/30，實心為製作期、斜線為維護期（深色後台樣式）
-function Gantt() {
-  const start = new Date("2026-09-15").getTime();
-  const total = 76;
-  const pos = (d: string) => ((new Date(d).getTime() - start) / 86400000 / total) * 100;
-  // 期間文字「2026/09/23 – 2026/09/24」轉成起訖日期；「開發中」畫到圖表最右邊
-  const range = (period: string): [string, string] => {
-    const [a, b] = period.split("–").map((x) => x.trim().replaceAll("/", "-"));
-    const end = /^\d/.test(b) ? new Date(new Date(b).getTime() + 86400000).toISOString().slice(0, 10) : "2026-11-30";
-    return [a, end];
-  };
-  const months = [
-    { label: "9/15", at: "2026-09-15" },
-    { label: "10/01", at: "2026-10-01" },
-    { label: "10/15", at: "2026-10-15" },
-    { label: "11/01", at: "2026-11-01" },
-    { label: "11/15", at: "2026-11-15" },
-    { label: "11/30", at: "2026-11-30" },
-  ];
-  return (
-    <div className="min-w-[560px] rounded-lg border border-[#2b2f36] bg-[#1b1f26] p-5">
-      <div className="relative ml-28 h-5 text-[11px] text-[#8b949e]">
-        {months.map((m) => (
-          <span key={m.label} className="absolute -translate-x-1/2 font-mono" style={{ left: `${pos(m.at)}%` }}>
-            {m.label}
-          </span>
-        ))}
-      </div>
-      <div className="mt-3 space-y-3">
-        {projects.map((p) => {
-          const [a, b] = range(p.period);
-          const m = p.maintenance && range(p.maintenance.period);
-          return (
-            <div key={p.slug} className="flex items-center">
-              <span className="w-28 shrink-0 text-sm">{p.name}</span>
-              <div className="relative h-6 flex-1 rounded bg-white/[0.04]">
-                <span className="absolute inset-y-1 rounded" style={{ left: `${pos(a)}%`, width: `${pos(b) - pos(a)}%`, background: p.accent }} />
-                {m && (
-                  <span
-                    className="absolute inset-y-1 rounded border"
-                    style={{
-                      left: `${pos(m[0])}%`,
-                      width: `${pos(m[1]) - pos(m[0])}%`,
-                      borderColor: p.accent,
-                      background: `repeating-linear-gradient(135deg, ${p.accent}88 0 4px, transparent 4px 8px)`,
-                    }}
-                  />
-                )}
-              </div>
-            </div>
-          );
-        })}
-      </div>
-      <p className="mt-4 font-mono text-xs text-[#8b949e]">實心＝v1.0 MVP 開發・斜線＝上線後迭代・CollabOffice 開發中</p>
-    </div>
   );
 }

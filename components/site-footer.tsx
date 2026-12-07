@@ -7,7 +7,7 @@ export function SiteFooter() {
         <div>
           <p className="font-mono text-xs tracking-[0.25em] text-paper/50">CONTACT</p>
           <p className="mt-4 max-w-xl font-serif text-2xl leading-snug font-bold sm:text-3xl">
-            正在尋找產品經理（Product Manager）、AI 應用與數位專案交付相關職位。
+            正在尋找產品經理、專案交付相關職位。
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <a href={`mailto:${site.email}`} className="rounded-full bg-paper px-5 py-2.5 text-sm font-medium text-ink hover:bg-paper/85">
