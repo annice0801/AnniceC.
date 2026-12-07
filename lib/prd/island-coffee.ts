@@ -30,7 +30,7 @@ export const islandCoffeePrd: Prd = {
   },
   features: [
     { id: "F01", module: "官網", name: "品牌首頁", desc: "品牌故事、烘焙節奏、器材介紹、菜單與選購入口、來店資訊。", priority: "P0", status: "已上線", release: "v0.2" },
-    { id: "F02", module: "官網", name: "咖啡帶世界地圖", desc: "d3-geo 畫出咖啡生長帶與 8 個產區，點選顯示海拔與風味。", priority: "P1", status: "已上線", release: "v0.2" },
+    { id: "F02", module: "官網", name: "咖啡帶世界地圖", desc: "d3-geo 在伺服器畫出咖啡生長帶與 8 個產區；滑鼠移過、點選或鍵盤切換產區，右側卡片即時顯示海拔、風味與故事，預設停在台灣。手機改用可滑動的產區標籤。", priority: "P1", status: "已上線", release: "v0.2" },
     { id: "F03", module: "官網", name: "本店菜單", desc: "義式、手沖、特調與甜點四類；主打飲品用去背照片與不規則色塊呈現。", priority: "P1", status: "已上線", release: "v0.2" },
     { id: "F04", module: "選購", name: "商品列表與烘焙度篩選", desc: "8 款豆子，依淺、中、深焙篩選，卡片標示產區、處理法、風味與價格。", priority: "P0", status: "已上線", release: "v0.2" },
     { id: "F05", module: "選購", name: "購物車", desc: "加減數量、移除、免運進度（滿 NT$1,000 免運）；未登入加入購物車會先導到登入頁。", priority: "P0", status: "已上線", release: "v0.1" },
@@ -122,7 +122,7 @@ export const islandCoffeePrd: Prd = {
       notes: [
         { n: 1, text: "懸浮玻璃膠囊導覽，手機與平板改為漢堡選單；購物袋圖示未登入也顯示，點了先導去登入。" },
         { n: 2, text: "標題置中，兩側放手繪線稿與去背熟豆；捲動視差在減少動態效果設定下停用。" },
-        { n: 3, text: "產區點選後右側面板換成該產區的介紹、海拔與風味。" },
+        { n: 3, text: "目標：讓訪客相信品牌選豆有講究，並導向選購。預設停在品牌家鄉台灣，點選產區後右側換成介紹、海拔與風味。範疇只做點選，不做縮放、搜尋與付費地圖服務；以互動率與點選後進入選購頁的比例驗證，達標再加「選購這支豆子」連結。" },
         { n: 4, text: "三個主要入口，分別對應零售、門市與 B2B。" },
       ],
     },
@@ -238,5 +238,6 @@ export const islandCoffeePrd: Prd = {
     { name: "選購轉換率", definition: "加入購物車的會員中，完成下單的比例", status: "規劃中" },
     { name: "諮詢完成率", definition: "進入諮詢頁並選擇類別後，成功送出的比例", status: "規劃中" },
     { name: "各類別諮詢數", definition: "企業用豆、空間包場、客製禮盒的送出數", status: "規劃中" },
+    { name: "地圖互動率", definition: "看到產區地圖的訪客中，切換過至少一個產區的比例；以及切換後進入選購頁的比例", status: "規劃中" },
   ],
 };
