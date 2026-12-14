@@ -1,7 +1,7 @@
 "use client";
 
-// 作品頁：上方領域篩選鈕＋精簡小卡（商業痛點 → 關鍵取捨 → 實作結果與防呆）
-// 篩選結果寫進網址 ?d=fintech，方便直接把某個領域的連結貼給對方
+// 作品頁：上方產業篩選鈕＋精簡小卡（商業痛點 → 關鍵取捨 → 實作結果與防呆）
+// 篩選結果寫進網址 ?d=fintech，方便直接把某個產業的連結貼給對方
 
 import Image from "next/image";
 import Link from "next/link";
@@ -38,7 +38,7 @@ export function ProjectGrid({ cards, filters }: { cards: GridCard[]; filters: { 
 
   return (
     <>
-      <div role="tablist" aria-label="依領域篩選" className="mt-8 flex flex-wrap gap-2">
+      <div role="tablist" aria-label="依產業篩選" className="mt-8 flex flex-wrap gap-2">
         {options.map((o) => {
           const on = o.id === filter;
           return (

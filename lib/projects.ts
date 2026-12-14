@@ -3,11 +3,13 @@
 // period 為 v1.0 MVP 的開發期間；上線後的迭代列在 maintenance
 // projects 依產品類型排序：B2B 與職場 SaaS 在前，生活類在後
 
-export type Domain = "fintech" | "ai" | "b2b";
+// 篩選標籤以特定產業切分；id 沿用舊值，已分享出去的 ?d= 連結仍然有效
+export type Domain = "panel" | "fintech" | "b2b" | "ai";
 export const domains: { id: Domain; label: string }[] = [
-  { id: "fintech", label: "FinTech 與數據" },
-  { id: "ai", label: "AI 流程與自動化" },
-  { id: "b2b", label: "B2B 軟硬體與治理" },
+  { id: "panel", label: "Panel PC 展示頁" },
+  { id: "fintech", label: "金融／ETF 工具拆解" },
+  { id: "b2b", label: "B2B 品牌／流程診斷" },
+  { id: "ai", label: "應用小工具" },
 ];
 
 export type Shot = {
@@ -113,7 +115,7 @@ const allProjects: Project[] = [
     startedAt: "2026-09-23",
     period: "2026/09/23 – 2026/09/24",
     release: "v1.0 MVP 上線 → v1.1 Google 登入與營運後台",
-    domains: ["ai", "b2b"],
+    domains: ["ai"],
     tradeoff: {
       pain: "通用題庫對不上目標公司，練完也沒有人給出具體分數與改法。",
       choice: "砍掉帳密註冊與金流，只留 Google 登入；先記錄每場的 token 成本當作訂價依據。「需要登入才能面試」做成後台開關、預設關閉，先降低試用門檻。",
@@ -724,7 +726,7 @@ const allProjects: Project[] = [
     startedAt: "2026-09-17",
     period: "2026/09/17 – 2026/09/24",
     release: "v1.0 品牌官網上線 → v1.1 家長幫手",
-    domains: [],
+    domains: ["ai"],
     tradeoff: {
       pain: "育兒資訊與教具太多，家長缺的是有人幫忙篩選。",
       choice: "不做會員、金流與後端資料庫，暱稱只存在瀏覽器。coding 遊戲用方向方塊，因為 3–6 歲的孩子多半還不識字。",
@@ -1604,9 +1606,170 @@ const allProjects: Project[] = [
     ],
     next: ["產區卡片加上「選購這支豆子」連結，把探索直接接到購買", "追蹤地圖互動次數與點過產區後進入選購頁的比例，驗證是否真的提高黏著度", "信用卡金流串接", "註冊 Email 驗證", "訂單與諮詢的營運後台（狀態更新、指派負責人）", "依店家實際資料替換品牌、地址與匯款資訊"],
   },
+  {
+    slug: "panel-pc",
+    name: "MedTouch-215 Panel PC",
+    category: "IPC 硬體 × 產品企劃",
+    tagline: "以 IPC Panel PC 產品專員的角度，為急診與 ICU 護理站規劃一台 21.5 吋無風扇醫療觸控電腦：MRD 損益、PRD 規格取捨、5 年長供貨，加上可點擊的 16:9 實機畫面。",
+    summary:
+      "這是求職用的模擬產品企劃，主角是硬體，不是醫院軟體。MedTouch-215 鎖定急診與 ICU 護理站，要同時說服兩種人：臨床端的護理師要「戴著手套點得到、擦螢幕不誤觸、夜間不刺眼」，Buyer 端的資訊室與採購要「當機能遠端重啟、五年同料號不必重新認證」。整個作品做成一台 16:9 的實機畫面，分成五個分頁：臨床護理站（4 房 8 床總覽、用藥紀錄、護理紀錄、換班交接）、MIS 設備監控（Out-of-Band 遠端重置）、採購與長供貨（Locked BOM 與報價試算）、PRD 規格書 8 節、MRD 市場需求 8 節。所有規格都綁在同一條毛利紅線上：對 Medical SI 通路價 $1,150、COGS 上限 $747.5、基礎款毛利 35%。病人資料全部是示範資料。",
+    status: "上線中",
+    url: "https://panelpc.vercel.app",
+    repo: "https://github.com/annice0801/PanelPC",
+    startedAt: "2026-11-30",
+    period: "2026/11/30 – 2026/12/01",
+    release: "v1.0 實機原型＋PRD／MRD 上線 → v1.1 安規補強、通路定價與第二供應來源",
+    domains: ["panel"],
+    tradeoff: {
+      pain: "護理站多用商用一體機：戴手套點不到、酒精擦拭會誤觸給藥確認、當機要 MIS 半夜跑病房；商用機 12–18 個月改款，每次都要重做 HIS 相容與安規驗證。",
+      choice: "先定毛利紅線（通路價 $1,150、COGS ≤ $747.5、GM 35%），再逐項砍規格：i7 改 i5-1335UE、vPro 改 EC 管理晶片 OOB（$14 滿足遠端硬重置）、NFC 與條碼槍改選配；醫院標案門檻的 4 kV 隔離與抗菌外殼則保留，代價是基礎款不開放折扣。",
+      result: "BOM 落在 $747，離紅線只剩 $0.5，議價只能用選配（毛利 ≥ 48%）或服務讓利。手套、擦拭誤觸、斷電、USB 熱插拔都寫成可量測的 EVT／DVT／PVT 出關條件，例如 2 層乳膠手套＋0.5 ml 食鹽水連點 100 次 ≥ 99%、1,000 次隨機斷電 OS 損毀 0 次。",
+    },
+    maintenance: {
+      period: "2026/12/01 – 2026/12/01",
+      summary: "補上醫療安規規格與系統定位（不是生理監視器）、通路定價改為 Medical SI 通路價、NPI 關卡加入觸控 IC 第二供應來源與缺料應變、臨床免責聲明、OOB 重置前檢查是否有人正在床邊操作；首頁加上作品導覽橫幅。",
+    },
+    role: ["產品定義與市場研究（MRD）", "規格與毛利取捨（PRD）", "NPI 驗收標準", "臨床與 MIS 雙視角原型", "前端與資料庫串接", "部署"],
+    stack: ["Next.js 16 App Router", "TypeScript", "Tailwind CSS", "MongoDB", "Google OAuth（PKCE）", "Vercel"],
+    accent: "#0e7490",
+    cover: "/shots/pp-home.png",
+    stats: [
+      { value: "35%", label: "基礎款毛利紅線（COGS $747）" },
+      { value: "5", label: "個分頁：臨床・MIS・採購・PRD・MRD" },
+      { value: "8＋8", label: "節 PRD 與 MRD" },
+      { value: "6,500", label: "行 TypeScript" },
+    ],
+    shots: [
+      { src: "/shots/pp-home.png", title: "臨床護理站", caption: "1920×1080 實機畫面：4 房 8 床依房號分組，床卡標示出生年月日與身份（未成年、DNR、同名同姓）；右側是病人用藥紀錄，給藥要長按確認。上方是作品導覽橫幅，先告訴審閱者這是 IPC 硬體的產品企劃。" },
+      { src: "/shots/pp-fleet.png", title: "MIS 設備監控", caption: "EC 管理晶片獨立於作業系統，Windows 當機時仍能回報溫度與電壓並遠端硬重置；重置前會提示幾秒前仍有臨床觸控，避免護理師正在床邊使用時被重開機。" },
+      { src: "/shots/pp-buy.png", title: "採購與長供貨", caption: "2027 Q2 量產到 2032 Q2 的同料號供貨時程、Locked BOM，以及 5 年內商用機與本機的重驗次數比較；右側報價試算可勾選選配，看 50 台的總價與 5 年總持有成本。" },
+      { src: "/shots/pp-prd1.png", title: "PRD：不做什麼與毛利取捨", caption: "每一列是「業務／客戶許願 → 最終 PRD 決策 → BOM 差額」；右側勾選選配、拉業務折扣，即時看毛利是否跌破 35% 紅線。" },
+      { src: "/shots/pp-prd3.png", title: "PRD：HMI 狀態機", caption: "正常監控、緊急警示、夜間護眼、清潔鎖定四個狀態的進入條件、觸控與聲音行為；熱區下限 48 px、關鍵操作 88 px 長按 1 秒。" },
+      { src: "/shots/pp-prd5.png", title: "PRD：NPI 驗收標準", caption: "EVT 20 台、DVT 80 台、PVT 300 台的出關條件全部寫成可量測數字，點選可模擬出關審查；另有第二供應來源與觸控 IC 缺料演練。" },
+      { src: "/shots/pp-mrd0.png", title: "MRD：市場機會摘要", caption: "TAM US$3.3 億（報告區間 2.98–3.56 億）、SAM US$3,700 萬、第 3 年 SOM US$300 萬；切入點是醫療 IPC 大廠與商用一體機之間的價格空檔，並列出需要高層決策的 3 件事。" },
+      { src: "/shots/pp-mobile.png", title: "手機版", caption: "實機畫面依螢幕等比縮放；手機上作品導覽橫幅完整顯示 5 行，可關閉。", device: "mobile" },
+    ],
+    adminShots: [],
+    star: {
+      situation: "醫院護理站常用商用一體機：護理師戴雙層手套、手沾食鹽水時點不到螢幕；每天酒精擦拭十次以上容易誤觸；夜班當機要 MIS 到現場重開。資訊室與採購則被商用機 12–18 個月改款拖著跑，每次都要重做 HIS 相容、映像檔與安規文件。",
+      task: "以 IPC Panel PC 產品專員的角色，規劃一台醫療觸控電腦的完整提案：市場與損益（MRD）、規格與毛利取捨（PRD）、5 年長供貨承諾，以及讓臨床端與 Buyer 端都能自己點點看的互動原型。",
+      action: "先把定價與毛利紅線定下來，所有規格都要回到 BOM 算帳：處理器、遠端管理、週邊、面板、電源逐項比較「客戶想要」與「最終決策」的成本差。臨床痛點轉成硬體與 HMI 規格（手套模式、清潔鍵鎖定、環境光自動夜間模式、LED 燈條），再寫成 EVT／DVT／PVT 可量測的出關條件。原型做成 16:9 實機畫面，病床與護理紀錄存進 MongoDB，只有擁有者帳號可以寫入。",
+      result: "v1.0 兩天內上線：5 個分頁、PRD 8 節、MRD 8 節。基礎款 COGS $747、毛利 35.0%；選配毛利 ≥ 48%。所有數字（市場規模、競品價格）都標明來源或標示為推估。",
+    },
+    blocks: {
+      api: "自建 /api（病房資料讀取與重設、床位更新、護理紀錄、稽核紀錄）；Google OAuth（PKCE）登入",
+      ui: "Tailwind CSS、1920×1080 實機畫面等比縮放、機框與 LED 燈條、長按確認與倒數環、夜間低藍光主題",
+      logic: "清潔鎖定與擦拭偵測、環境光遲滯切換、警報接手與 2／4 分鐘自動升級、藥物—疾病禁忌攔截、毛利與報價試算",
+      memory: "MongoDB（patients、nursing_notes 只新增不修改、audit_log、users／sessions）；警報、呼叫與換班狀態只在記憶體",
+    },
+    arch: [
+      { title: "使用者端", nodes: [{ name: "臨床護理站", note: "床位、用藥、護理紀錄、換班" }, { name: "MIS 設備監控", note: "OOB 遠端重置" }, { name: "採購・PRD・MRD", note: "試算與規格文件" }] },
+      { title: "Next.js on Vercel", nodes: [{ name: "/api/ward、/api/beds/[id]" }, { name: "/api/notes、/api/audit" }, { name: "denyUnlessWriter", note: "401／403 寫入檢查" }, { name: "/api/auth/*", note: "Google PKCE＋資料庫 session" }] },
+      { title: "外部服務與資料", nodes: [{ name: "MongoDB Atlas" }, { name: "Google OAuth" }] },
+    ],
+    security: [
+      { title: "寫入權限", why: "所有寫入資料庫的 API 共用同一個檢查：未登入回 401、不是擁有者帳號回 403；訪客可以操作畫面，但不會存檔。" },
+      { title: "登入憑證", why: "Google 登入走 PKCE；session 存在資料庫，cookie 設為 HTTP-only、SameSite=Lax，前端程式讀不到。" },
+      { title: "只用示範資料", why: "病人、照護者與護理師全部是虛構資料，電話以遮罩顯示；頁面標示為示意資料，不接真實 HIS。" },
+      { title: "可追溯", why: "護理紀錄只新增不修改，重要操作另寫稽核紀錄；規格面上相機只解碼條碼，不錄影、不收音。" },
+    ],
+    performance: [
+      { title: "一次排版、整體縮放", why: "畫面固定以 1920×1080 排版，再依視窗等比縮放，桌機與手機看到的是同一台機器，不必為每種寬度各做一套版面。" },
+      { title: "深層連結", why: "網址 #fleet、#buy、#prd0–#prd7、#mrd0–#mrd7 直接開到指定分頁，面試時可以直接貼某一節給對方。" },
+    ],
+    lens: {
+      insight: "醫院買的不是一台觸控電腦，而是「護理師戴手套也能用」加上「資訊室五年不用重新驗證」；產品要同時對護理部與資訊室說話，價格還要守在醫療大廠與商用機之間。",
+      roi: [
+        "痛點：手套點不到、擦拭誤觸給藥確認、當機要派人跑病房、商用機改款就要重驗",
+        "驗證指標：每項痛點都對到 NPI 可量測的出關條件（手套連點 ≥ 99%、遠端重置 100 次成功率 100%、隨機斷電 1,000 次 OS 損毀 0 次）；MRD 以台灣醫院數由下而上交叉驗證市場規模",
+        "實測調整：加入 LED 燈條、4 kV 隔離與抗菌外殼後 COGS 逼近紅線，基礎款改為不開放折扣；相機標配會破毛利，改為 $39 選配",
+      ],
+      api: "自建 REST 路由，寫入一律經過 401／403 檢查；生命徵象規格上由中央系統以 HL7 拋轉顯示，本機不接導線、不做診斷",
+      tools: "未使用 AI、Tool Use 或 MCP：原型的警報升級、禁忌攔截與毛利試算都是可預期的規則",
+      state: "畫面：正常監控 ⇄ 緊急警示 ⇄ 夜間護眼，清潔鎖定可從任一狀態進入並回到原狀態；警報：響起 → 長按接手 → 評估結案（誤報／觀察／通報醫師），2 分鐘推播組長、4 分鐘自動撥值班醫師",
+      edges: ["通報醫師有 5 秒取消窗；20 秒未接轉二線；10 分鐘內同一床重複通報會被擋下", "OOB 硬重置要二次確認加護理長 PIN，並提示幾秒前仍有臨床觸控"],
+    },
+    pm: {
+      timeline: [
+        { date: "11/30", phase: "定位與形式", detail: "第一版做成投影片被否決，改為 16:9 實機畫面；定下兩種使用者（臨床與 Buyer）與價格、毛利紅線。" },
+        { date: "11/30", phase: "臨床與 MIS 原型", detail: "床位總覽、用藥紀錄、警報接手與升級、護理紀錄、換班交接；MIS 設備監控與 OOB 遠端重置、採購與長供貨。" },
+        { date: "11/30", phase: "PRD／MRD 與資料庫", detail: "PRD 規格取捨、HMI 狀態機、異常防呆、NPI 驗收；MRD 市場規模、痛點、競品與損益；床位與護理紀錄存進 MongoDB，加上 Google 登入與寫入權限。" },
+        { date: "12/01", phase: "第一版上線", detail: "部署到 Vercel，推上 GitHub。" },
+        { kind: "maintenance", date: "12/01", phase: "安規與通路補強", detail: "醫療安規規格與系統定位、Medical SI 通路定價、第二供應來源與缺料應變、臨床免責聲明、OOB 重置前檢查；加上作品導覽橫幅。" },
+      ],
+      scopeIn: ["臨床護理站互動原型", "MIS 設備監控與 OOB", "採購、長供貨與報價試算", "PRD 8 節", "MRD 8 節", "床位與護理紀錄存檔（擁有者帳號）"],
+      scopeOut: ["實際硬體與韌體：本作品是企劃與原型", "串接真實 HIS／NIS：只用示範資料", "生理監視與診斷：本機定位為 HIS 終端，不是 Class II 監視器", "角色權限表：目前只有擁有者可寫入"],
+      risks: [
+        { risk: "審閱者誤以為是醫院軟體", response: "首頁加上作品導覽橫幅，3 秒內說明這是 IPC 硬體的產品企劃，並提供 MRD、PRD、OOB、臨床原型四個捷徑。" },
+        { risk: "市場與競品數字沒有公開來源", response: "TAM 取多份報告的區間中位；競品多為詢價制，只有一家有公開價，其餘一律標示推估。" },
+        { risk: "毛利緩衝太薄", response: "基礎款不開放折扣，議價只能用選配或服務；單價漲幅 > 5% 就重算 COGS，破紅線即啟動副料或調整規格。" },
+        { risk: "原型被當成醫療器材", response: "畫面標示示意資料與臨床免責聲明；規格明寫不接導線、不是主要警報系統。" },
+      ],
+    },
+    product: {
+      problem: "護理站電腦夾在兩種選擇之間：商用一體機便宜但不合規、戴手套難用、常改款；醫療 IPC 大廠合規但終端價 $2,000–3,200。",
+      users: ["急診／ICU 護理師：戴雙層手套、每天擦拭螢幕十次以上、夜間關燈查房", "醫院資訊室 MIS：負責全院終端維運，最怕半夜當機與改款重驗", "採購：要比較 5 年總持有成本，並滿足標案資格條件"],
+      goals: ["戴手套與濕手都能準確操作，擦拭不會誤觸", "OS 當機時可遠端硬重置，40 秒內恢復", "5 年同料號，不因改款重新認證", "守住基礎款 35% 毛利"],
+      decisions: [
+        { title: "處理器選 i5-1335UE 而非 i7", why: "i7 要加大散熱、機構成本 +18%，還會跳到較高的作業系統授權級距；HIS 屬網頁與 2D 負載，i7 沒有實質體驗提升。" },
+        { title: "遠端管理用 EC 晶片，不用完整 vPro", why: "vPro 要專用 CPU 料號與主板 +$60，多數醫院也沒有建 AMT 伺服器；EC 管理晶片 $14 就能滿足「當機可遠端重啟」的核心需求。" },
+        { title: "週邊改成模組化選配", why: "各院卡機與條碼規格不同；NFC 與條碼槍改選配讓標準版 BOM 降 $45，選配本身毛利 ≥ 48%。" },
+        { title: "4 kV 隔離與抗菌外殼照做", why: "醫院標案常把它們列為資格條件，缺了就進不了評選；代價是 COGS $741 → $747，基礎款因此不開放折扣。" },
+        { title: "觸控 IC 與面板用不同的備援策略", why: "觸控 IC 在 EVT 就預留 pin-to-pin 相容，每台多約 $0.6，換來量產期可直接切換、免重新認證；面板換來源會牽動機構與光學，改用長供貨協議、最後訂購與 6 個月安全庫存。" },
+      ],
+    },
+    engineering: {
+      architecture: [
+        { name: "畫面", detail: "Stage 以 1920×1080 加機框排版，依視窗等比縮放；DeviceProvider 管理照度、清潔鎖定、警報、換班等共用狀態。" },
+        { name: "資料", detail: "MongoDB 的 patients 以床號為 _id；nursing_notes 只新增；audit_log 記錄操作；meta 記錄最後一次重設示範資料的時間。" },
+        { name: "權限", detail: "Google OAuth PKCE 登入、資料庫 session；寫入 API 共用 denyUnlessWriter，只有 OWNER_EMAILS 可以存檔。" },
+        { name: "文件", detail: "PRD 與 MRD 各自是元件章節，網址 hash 直接切換；選配毛利、報價與市場敏感度都在畫面上即時計算。" },
+      ],
+      highlights: [
+        { title: "長按與倒數環", why: "清潔鍵長按 2 秒鎖定觸控 30 秒、給藥與警報確認長按 1 秒，同一個 useHold 處理按壓進度與取消。" },
+        { title: "環境光遲滯", why: "低於 20 lux 持續 5 秒才切夜間、高於 50 lux 持續 5 秒才切回，避免光線在門檻附近時畫面閃爍。" },
+        { title: "換班交接", why: "點選護理師後可用相機掃員工證（瀏覽器支援時用 BarcodeDetector）、RFID 或工號加 PIN，系統自動產生 8 床交班摘要，雙方長按確認。" },
+      ],
+    },
+    issues: [
+      {
+        title: "第一版做成投影片，看不出是一台機器",
+        situation: "最早把 PRD 與市場分析做成一頁頁投影片。",
+        cause: "投影片只能「講」規格，看的人感受不到手套模式、清潔鎖定、夜間模式在現場是什麼樣子。",
+        fix: "整個作品改成 16:9 的實機畫面，規格文件收進機器裡的 PRD／MRD 分頁，臨床與 MIS 功能都能直接點。",
+        result: "同一個網址可以同時展示硬體特性、軟體互動與商業文件。",
+        phase: "製作期",
+      },
+      {
+        title: "標案資格條件把毛利吃光",
+        situation: "加入 LED 燈條（+$6）、4 kV 隔離 I/O（+$4）與抗菌外殼（+$2）後，COGS 從 $735 升到 $747。",
+        cause: "這三項都是現場或標案需要的，但基礎款毛利本來就只比 35% 紅線高一點。",
+        fix: "三項保留，基礎款改為不開放折扣，議價只能用選配或服務讓利；相機標配會破紅線，改成 $39 選配。",
+        result: "基礎款毛利 35.0%，業務可在報價試算裡看到哪些折扣會跌破紅線。",
+        phase: "製作期",
+      },
+      {
+        title: "經 SI 通路銷售，毛利被重複計算",
+        situation: "醫院多半透過 Medical SI 採購，原本的定價把 SI 的加價也算進本案毛利。",
+        cause: "沒有區分「對 SI 的通路價」與「醫院終端價」。",
+        fix: "$1,150 重新定義為對 SI 的通路價，SI 加價 20–25% 另計（醫院終端約 $1,450）；本案毛利一律以通路價計算。",
+        result: "MRD、PRD 與採購頁的價格口徑一致，終端價與競品比較也更清楚。",
+        phase: "維護期",
+      },
+      {
+        title: "審閱者以為這是醫院系統",
+        situation: "一打開就是病床與用藥畫面，容易被當成護理資訊系統的作品。",
+        cause: "首頁沒有說明這是硬體產品企劃，臨床畫面又是最先看到的。",
+        fix: "加上可關閉的作品導覽橫幅，說明這是 IPC Panel PC 產品專員的模擬企劃，並提供 MRD、PRD、OOB、臨床原型四個捷徑。",
+        result: "看的人第一眼就知道要從哪個角度看，也能直接跳到想看的章節。",
+        phase: "維護期",
+      },
+    ],
+    next: ["角色權限表：護理師、護理長、MIS 各自能寫入的範圍", "警報、呼叫與換班狀態改為存進資料庫", "延伸 15.6 吋與 24 吋，同一主板攤提開發費用", "以實際競品報價更新 MRD 推估值"],
+  },
 ];
 
-const order = ["blueprintflow", "yieldtruth", "offermate", "jargonbridge", "collab-office", "island-coffee", "taste-trace", "parenting-lab"];
+const order = ["panel-pc", "blueprintflow", "yieldtruth", "offermate", "jargonbridge", "collab-office", "island-coffee", "taste-trace", "parenting-lab"];
 export const projects = [...allProjects].sort((a, b) => order.indexOf(a.slug) - order.indexOf(b.slug));
 
 export function getProject(slug: string) {

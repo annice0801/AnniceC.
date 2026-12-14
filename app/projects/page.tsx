@@ -8,7 +8,7 @@ import { domains, projects } from "@/lib/projects";
 
 export const metadata: Metadata = {
   title: "產品案例",
-  description: "每個案例精簡成三段：商業痛點、我的關鍵取捨、實作結果與防呆；可依領域篩選。",
+  description: "每個案例精簡成三段：商業痛點、我的關鍵取捨、實作結果與防呆；可依產業篩選。",
 };
 
 const securityRules = [
